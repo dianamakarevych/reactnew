@@ -1,10 +1,13 @@
-import ListGroup from "./components/ListGroup";
-import Button from "./components/Button";
+import ListGroup from "./components/listgroup/ListGroup";
+import Button from "./components/button/Button";
 import { useState } from 'react';
-import Alert from './components/Alert';
+import Alert from './components/alert/Alert';
 
 function App() {
-  let items = ["New York", "San Francisco", "Tokyo", "London", "Paris"];
+  let items = ["your item"];
+  let socialMedia: string[] = [];
+  let work: string[] = [];
+  let home: string[] = [];
 
   const handleSelectItem = (item: string) => {
     console.log(item);
@@ -20,18 +23,17 @@ function App() {
   const [alertVisible, setAlertVisibility] = useState(false);
 
   return (
-    <div>
-      {
-        alertVisible && <Alert onClose={() => setAlertVisibility(false)}>Good</Alert>
-
-      }
-
-      <ListGroup items={items} heading="Cities" onSelectItem={handleSelectItem} />
-
-      <Button color="secondary" onClick={() => setAlertVisibility(true)}>
-        I clicked on all cities
-      </Button>
-    </div >
+    <div className="row">
+      <div className="col">
+        <ListGroup items={items} heading="Social Life" onSelectItem={handleSelectItem} />
+      </div>
+      <div className="col">
+        <ListGroup items={items} heading="Work" onSelectItem={handleSelectItem} />
+      </div>
+      <div className="col">
+        <ListGroup items={items} heading="Home" onSelectItem={handleSelectItem} />
+      </div>
+    </div>
   )
 }
 
